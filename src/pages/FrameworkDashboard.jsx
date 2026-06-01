@@ -48,7 +48,7 @@ export default function FrameworkDashboard() {
       setLoading(true);
       setError(null);
 
-      const projectRes = await fetch(`http://localhost:8000/projects/${id}`, {
+      const projectRes = await fetch(`https://etlab-projects.pwc.in/evalforge-be/projects/${id}`, {
         method: 'GET',
         headers: {
           accept: 'application/json',
@@ -71,7 +71,7 @@ export default function FrameworkDashboard() {
           if (run?.turns?.length) return run;
 
           try {
-            const detailRes = await fetch(`http://localhost:8000/evaluate/run/${run.id}/status`, {
+            const detailRes = await fetch(`https://etlab-projects.pwc.in/evalforge-be/evaluate/run/${run.id}/status`, {
               method: 'GET',
               headers: { accept: 'application/json' },
             });

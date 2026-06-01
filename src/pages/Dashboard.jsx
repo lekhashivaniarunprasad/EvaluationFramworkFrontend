@@ -39,7 +39,7 @@ export default function Dashboard() {
 
       const cookie = document.cookie;
 
-      const res = await fetch("http://localhost:8000/projects/", {
+      const res = await fetch("https://etlab-projects.pwc.in/evalforge-be/projects/", {
         method: "GET",
         headers: {
           "accept": "application/json",

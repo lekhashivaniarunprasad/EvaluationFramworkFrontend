@@ -1,4 +1,6 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React from "react";
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import { theme } from './theme';
 import Layout from './components/Layout';
@@ -9,13 +11,14 @@ import CreateProject from './pages/CreateProject';
 import ProjectDetails from './pages/ProjectDetails';
 import FrameworkDashboard from './pages/FrameworkDashboard';
 import MetricsGuide from './pages/MetricsGuide';
+import "./App.css";
 
-export default function App() {
+function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <TopNotice />
-      <BrowserRouter>
+    <>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <TopNotice />
         <Routes>
           <Route path="/" element={<Auth />} />
           <Route element={<Layout />}>
@@ -27,7 +30,10 @@ export default function App() {
           </Route>
           <Route path="*" element={<Navigate replace to="/" />} />
         </Routes>
-      </BrowserRouter>
-    </ThemeProvider>
+      </ThemeProvider>
+      <ReactQueryDevtools initialIsOpen={false} />
+    </>
   );
 }
+
+export default App;

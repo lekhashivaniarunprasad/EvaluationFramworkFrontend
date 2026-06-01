@@ -46,7 +46,7 @@ export default function Auth() {
 
     try {
       if (isLogin) {
-        const res = await fetch('http://localhost:8000/auth/login', {
+        const res = await fetch('https://etlab-projects.pwc.in/evalforge-be/auth/login', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -70,7 +70,7 @@ export default function Auth() {
         }, 800);
 
       } else {
-        const res = await fetch('http://localhost:8000/auth/register', {
+        const res = await fetch('https://etlab-projects.pwc.in/evalforge-be/auth/register', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'

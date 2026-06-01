@@ -242,7 +242,7 @@ export default function ProjectDetails() {
     try {
       setLoading(true);
 
-      const res = await fetch(`http://localhost:8000/projects/${id}`, {
+      const res = await fetch(`https://etlab-projects.pwc.in/evalforge-be/projects/${id}`, {
         method: 'GET',
         headers: {
           accept: 'application/json',
@@ -287,7 +287,7 @@ export default function ProjectDetails() {
     setHistoryLoadingId(runId);
 
     try {
-      const res = await fetch(`http://localhost:8000/evaluate/run/${runId}/status`, {
+      const res = await fetch(`https://etlab-projects.pwc.in/evalforge-be/evaluate/run/${runId}/status`, {
         method: 'GET',
         headers: { accept: 'application/json' },
       });
@@ -386,7 +386,7 @@ export default function ProjectDetails() {
     try {
       setIsEvaluating(true);
 
-      const frameworkRes = await fetch(`http://localhost:8000/projects/${id}/select-framework`, {
+      const frameworkRes = await fetch(`https://etlab-projects.pwc.in/evalforge-be/projects/${id}/select-framework`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -475,7 +475,7 @@ export default function ProjectDetails() {
         throw new Error('No evaluation run_id returned from evaluation API.');
       }
 
-      const statusUrl = `http://localhost:8000/evaluate/run/${runId}/status`;
+      const statusUrl = `https://etlab-projects.pwc.in/evalforge-be/evaluate/run/${runId}/status`;
       const evaluationResult = await waitForEvaluationCompletion(statusUrl);
 
       if (evaluationResult.status === 'completed' && evaluationResult.data) {

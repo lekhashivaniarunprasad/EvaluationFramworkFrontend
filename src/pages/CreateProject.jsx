@@ -449,7 +449,7 @@ export default function CreateProject() {
   const createProject = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("http://localhost:8000/projects/", {
+      const res = await fetch("https://etlab-projects.pwc.in/evalforge-be/projects/", {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -479,7 +479,7 @@ export default function CreateProject() {
     setIsLoading(true);
     try {
       const res = await fetch(
-        `http://localhost:8000/projects/${projectId}/select-framework`,
+        `https://etlab-projects.pwc.in/evalforge-be/projects/${projectId}/select-framework`,
         {
           method: "POST",
           credentials: "include",
@@ -584,10 +584,10 @@ export default function CreateProject() {
       setLatestChatResponse({ responses: conversations });
       setLatestEvaluationMeta({
         ...runMeta,
-        status_url: `http://localhost:8000/evaluate/run/${runId}/status`,
+        status_url: `https://etlab-projects.pwc.in/evalforge-be/evaluate/run/${runId}/status`,
       });
 
-      const statusUrl = `http://localhost:8000/evaluate/run/${runId}/status`;
+      const statusUrl = `https://etlab-projects.pwc.in/evalforge-be/evaluate/run/${runId}/status`;
       const evaluationResult = await waitForEvaluationCompletion(statusUrl);
 
       setLatestEvaluationMeta((prev) => ({
