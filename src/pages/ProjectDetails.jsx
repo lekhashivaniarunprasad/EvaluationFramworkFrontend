@@ -57,7 +57,7 @@ import {
 import { waitForEvaluationCompletion } from '../utils/evaluationPolling';
 import { showTopNotice } from '../utils/notifications';
 
-const DEFAULT_CHATBOT_API_URL = 'http://127.0.0.1:8001/chat';
+const DEFAULT_CHATBOT_API_URL = 'https://etlab-projects.pwc.in/evalforge-cb/chat';
 const DEFAULT_TEST_MESSAGE = 'What is retrieval-augmented generation?';
 const DEFAULT_EXPECTED_OUTPUT = 'RAG retrieves documents to ground LLM answers.';
 

@@ -56,7 +56,7 @@ import {
 import { waitForEvaluationCompletion } from '../utils/evaluationPolling';
 import { showTopNotice } from '../utils/notifications';
 
-const DEFAULT_CHATBOT_API_URL = 'http://127.0.0.1:8001/chat';
+const DEFAULT_CHATBOT_API_URL = 'https://etlab-projects.pwc.in/evalforge-cb/chat';
 const EXCEL_ACCEPT = '.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv';
 const REQUIRED_PROJECT_FIELDS = [
   ['project name', (values) => values.projectName],

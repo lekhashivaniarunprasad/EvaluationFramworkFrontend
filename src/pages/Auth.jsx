@@ -20,6 +20,21 @@ import { useNavigate } from 'react-router-dom';
 import { showTopNotice } from '../utils/notifications';
 import { saveUser } from '../utils/userSession';
 
+function getErrorMessage(detail, fallback) {
+  if (!detail) return fallback;
+  if (typeof detail === 'string') return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => getErrorMessage(item, ''))
+      .filter(Boolean)
+      .join(', ') || fallback;
+  }
+  if (typeof detail === 'object') {
+    return detail.msg || detail.message || detail.error || JSON.stringify(detail);
+  }
+  return String(detail);
+}
+
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
   const navigate = useNavigate();
@@ -60,7 +75,7 @@ export default function Auth() {
 
         const data = await res.json();
 
-        if (!res.ok) throw new Error(data.detail || 'Login failed');
+        if (!res.ok) throw new Error(getErrorMessage(data.detail, 'Login failed'));
 
         saveUser(data.user);
         showTopNotice(data.message || 'Login successful');
@@ -86,7 +101,7 @@ export default function Auth() {
 
         const data = await res.json();
 
-        if (!res.ok) throw new Error(data.detail || 'Registration failed');
+        if (!res.ok) throw new Error(getErrorMessage(data.detail, 'Registration failed'));
 
         showTopNotice(data.message || 'Registration successful');
 
